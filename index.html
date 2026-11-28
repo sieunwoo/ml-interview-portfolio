@@ -86,7 +86,85 @@
 
     <section id="q1">
       <h2>Question 1: Fraud Detection</h2>
-      <p>My answer will be added here.</p>
+      
+<p>Based on only the accuracy, no I do not think it is a good model. Because if we think about a model that doesn’t do anything, it says that every transaction is not fraud, and the model shows 98% accuracy which means it gets 98 out of 100 correct, as only 2% of transactions are fraud¹. However, this model catches no fraud. If we compare this 98% accuracy model to the model with 95% accuracy. Therefore, it shows that 95% is actually lower than 98%, the baseline.</p>
+
+<p>Let’s make an example of two models Y and Z, that both have the same accuracy of 95%. We can suppose that 20 frauds out of 1000 transactions.</p>
+
+<table>
+<thead>
+<tr><th>Y</th><th><strong>Predicted Fraud</strong></th><th><strong>Predicted Normal</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>Actual Fraud(20)</td><td>TP = 10</td><td>FN = 10</td></tr>
+<tr><td>Actual Normal (980)</td><td>FP = 40</td><td>TN = 940</td></tr>
+</tbody>
+</table>
+
+<p>Accuracy= (10 + 940) / 1,000 = <strong>95%</strong></p>
+<p>Caught Fraud = 10 / 20 = <strong>50%</strong> (Recall)</p>
+
+<table>
+<thead>
+<tr><th>Z</th><th><strong>Predicted Fraud</strong></th><th><strong>Predicted Normal</strong></th></tr>
+</thead>
+<tbody>
+<tr><td>Actual Fraud (20)</td><td>TP = 20</td><td>FN = 0</td></tr>
+<tr><td>Actual Normal(980)</td><td>FP = 50</td><td>TN = 930</td></tr>
+</tbody>
+</table>
+
+<p>Accuracy = (20 + 930) / 1,000 = <strong>95%</strong></p>
+<p>Caught Fraud = 20 / 20 = <strong>100%</strong> (Recall)</p>
+
+<p>A confusion matrix counts how many fraud and normal transactions the model got right or wrong.² Recall is the fraction of actual fraud cases that the model catches.³ Comparing these 2 models, both their accuracy is 95%, but their frauds caught are each 50% and 100%, showing a big difference. Therefore, we can see that it is hard to find the better model by accuracy, and we need to also see the caught fraud.</p>
+
+<p>We saw that we cannot judge which model is better with just accuracy. Now then we will see what we actually need. First is Recall like we defined before, and its formula is TP / (TP + FN). Second, Precision is the proportion of cases predicted as fraud that are actually fraud, and its formula is TP / (TP + FP).⁴ Third is F1-score, which is a single score that combines Precision and Recall (harmonic mean).⁵</p>
+
+<p>From the model Y and Z that we made earlier, we can see that in model Y, the actual fraud is 20% from all the predicted fraud. It detected 50% of all actual fraud cases. Its F1-score is 0.29. In model Z, we found that the actual fraud is about 29% of the total predicted fraud. It detected 100% of all actual fraud cases. Its F1-score is 0.44. In the model that always predicts normal, it cannot find any fraud cases. Therefore the recall and F1 is 0. We can’t know the precision as there is no predicted fraud at all. So although Y and Z have the same accuracy, their F1-scores are 0.29 and 0.44, and F1 shows that Z is better.</p>
+
+<p>Now we will talk about the ways to fix this problem. One way is to use threshold moving. The default is 0.5, and if the missing threshold causes problems we should lower the threshold to 0.1. However, using threshold moving can also cause problems, as it can increase false positives.The second way is to use sampling. Undersampling can reduce the number of normal transactions, but some information can be lost. Oversampling copies fraud cases, but this can cause overfitting. Also use the ensemble method. It creates lots of models and uses majority voting.⁶</p>
+
+<p>In conclusion, 95% accuracy does not make a good model. The fraud is 2%, we should check Precision, recall, and improve the model with threshold moving or sampling.</p>
+
+<hr>
+
+<h2>AI Answer</h2>
+
+<p>I do not think this is a good model because the dataset is highly imbalanced. Only 2% of transactions are fraudulent, so a model that predicts every transaction as normal can still achieve 98% accuracy.</p>
+
+<p>Instead of using accuracy alone, I would evaluate the model using precision, recall, and F1-score.</p>
+
+<ul>
+<li>Precision: Measures how many transactions predicted as fraud are actually fraud.</li>
+<li>Recall: Measures how many actual fraudulent transactions the model correctly detects.</li>
+<li>F1-score: Combines precision and recall into one score.</li>
+</ul>
+
+<p>To improve the model, I would use techniques such as oversampling the fraud cases or undersampling normal transactions. I would also adjust the classification threshold to detect more fraudulent transactions.</p>
+
+<p>Therefore, I would focus more on recall and F1-score than accuracy because detecting fraudulent transactions is very important.</p>
+
+<hr>
+
+<h2>Critique</h2>
+
+<p>Overall, the AI’s answer was somewhat similar to mine. The AI answer did explain about Precision, Recall, and F1 and suggested the way to fix the problem by Threshold moving and sampling. However, I think that my answer was more deeper as I suggested examples of model Y and Z in order to prove my answer, and I explained the result of using the metrics unlike the AI answer. I also used sources like the lexture slides and textbook to prove my answer and give credible answers. The interviewer could push back on calculating and comparing it using actual numbers. The AI also mentioned that fraud detection is important because missing fraud cases can cause more damage. I should have explained this reason more clearly in my answer. The AI also put the business reason first, which was clearly stating that “missing fraudulent transactions can cause greater harm.” which is what I could learn from the AI answer.</p>
+
+<hr>
+
+<p>¹ Tan et al., <em>Introduction to Data Mining</em>, p.295; Week 3-2 slides, slide 7.</p>
+
+<p>² Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.296 (Table 5.6); Week 3-2 lecture slides, slide 4</p>
+
+<p>³ Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.297; Week 3-2 lecture slides, slide 9.</p>
+
+<p>⁴ Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.297 (Eq. 5.74); Week 3-2 lecture slides, slide 9.</p>
+
+<p>⁵ Tan, Steinbach &amp; Kumar, Introduction to Data Mining, pp.297-298 (Eq. 5.76, Example 5.8); Week 3-2 lecture slides, slide 9.</p>
+
+<p>⁶ Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.305; Han et al., Data Mining, p.385; Week 4-1 lecture slides, slide 16.</p>
+
     </section>
 
     <section id="q2">
