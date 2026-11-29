@@ -290,7 +290,82 @@
 
     <section id="q4">
       <h2>Question 4: High-Dimensional Data</h2>
-      <p>My answer will be added here.</p>
+      
+<article>
+
+<p>k-NN and k-means are both methods that use the distance. k-NN sees the closest neighbor and classifies the data, and k-means assigns the data to the nearest centroid.¹ But when the dimension gets higher, 2 challenges occur.</p>
+
+<p>First, the data gets sparse. When the dimension gets larger, the space for data increases. However, when there are not enough data numbers, the data points also spread out. So finding close neighbors can be a problem.² Second, distances between data points become similar. When dimension gets higher, more features affect the distance. The differences between distances become smaller, and makes it difficult to find near data points. Therefore, distance becomes less meaningful in k-NN and k-means.³</p>
+
+<p>Let’s make an example. Suppose there are 3 points, A, B, and C. In one feature, the difference between A and B is 1, while the difference between A and C is 5. Then, I added 99 irrelevant features, where the difference between every pair of points is 1 in each feature.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><br></th>
+      <th><strong>1 feature</strong></th>
+      <th><strong>100 features</strong></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>d(A, B)</td>
+      <td>1</td>
+      <td>√(1² + 99) = √100 = 10</td>
+    </tr>
+    <tr>
+      <td>d(A, C)</td>
+      <td>5</td>
+      <td>√(5² + 99) = √124 ≈ 11.1</td>
+    </tr>
+    <tr>
+      <td>How many times farther is C than B?</td>
+      <td>5 times</td>
+      <td>About 1.1 times</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>At first, we can see that B is much closer to A than C. However, as the number of features increases, the distances become almost indistinguishable.⁴</p>
+
+<p>So what can we do about it? We can look at 2 ways to solve this problem.</p>
+
+<p>First, Feature Selection. It is a way to remove unimportant or repetitive features. This can help to reduce the influence of irrelevant features on distance.⁵</p>
+
+<p>Second is Feature Extraction. PCA creates new features by combining existing features and reduces the number of dimensions while preserving as much important information as possible. In this process, we can choose the number of components so that the cumulative explained variance is approximately 80% or higher.⁶</p>
+
+<p>In conclusion, in high-dimensional data, the data becomes sparse and distances become less distinguishable. So it is important to reduce irrelevant features and reduce the number of dimensions using PCA.</p>
+
+<p><strong>AI-generated answer (tool: chatGPT)</strong></p>
+
+<p>Distance-based methods like k-NN and k-means struggle in high dimensions because of the <strong>Curse of Dimensionality</strong>.</p>
+
+<p>As the number of dimensions increases, data points become farther apart, and the distances between points become less meaningful. This makes it difficult for the models to find similar data points or create good clusters.</p>
+
+<p>To solve this problem, I would use <strong>dimensionality reduction</strong> techniques such as PCA to reduce the number of features. I would also remove unnecessary features and normalize the data so that all features have similar scales.</p>
+
+<p>This can help k-NN and k-means work better and make their results more reliable.</p>
+
+<p><strong>Critique&nbsp;</strong></p>
+
+<p>From checking the AI answer above, we can see that defining the Curse of Dimensionality and clearly introduced the main problem, which is what AI got right. It also correctly explained that the distances become less meaningful in high-dimensional data. Some weaknesses could also be found in the answer. It did not provide specific reasons for why distances became less meaningful and did not provide actual numbers and calculations. The interviewers could possibly ask questions like “Can PCA be used for all high-dimensional data?”. My answer explains in more depth in that I divided the high-dimensional problem into two causes. One is data sparsity and the other is the similarity between distances. Also, I connected my explanations to course lecture slides and textbooks through footnotes. What I learned from this AI answer is that I could use the technical term “curse of dimensionality” and this will make my explanation clearer.</p>
+
+<hr>
+
+<p>¹ Week 4-2 lecture slides, slides 3 and 5; Week 13-1 lecture slides, slide 13.</p>
+
+<p>² Tan, Steinbach &amp; Kumar, Introduction to Data Mining, pp.51 and 572; Week 11-1 lecture slides, slides 6-7.</p>
+
+<p>³ Tan et al., Introduction to Data Mining, p.572; Week 14-1 lecture slides, slides 30 and 47.</p>
+
+<p>⁴ Week 4-2 lecture slides, slides 9 and 15.</p>
+
+<p>⁵ Tan et al., Introduction to Data Mining, p.52; Week 11-1 lecture slides, slides 10-11; Week 4-2 lecture slides, slide 15.</p>
+
+<p>⁶ Tan et al., Introduction to Data Mining, p.52; Week 11-1 lecture slides, slides 13-15, 31, and 33.</p>
+
+</article>
+
     </section>
 
     <section id="q5">
@@ -299,8 +374,8 @@
     </section>
 
     <section id="appendix">
-      <h2>Appendix: AI-Generated Answer and Critique</h2>
-      <p>AI-generated answer and my critique will be added here.</p>
+      <h2>Appendix: AI-Generated Answer</h2>
+      <p>AI-generated answers used in this assignment are all written by chatGPT.</p>
     </section>
 
   </main>
