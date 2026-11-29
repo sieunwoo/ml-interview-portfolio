@@ -169,7 +169,47 @@
 
     <section id="q2">
       <h2>Question 2: Loan Default Prediction</h2>
-      <p>My answer will be added here.</p>
+      
+<section id="q2">
+  <h2>2. You need a model for loan-default prediction. Compare logistic regression, a decision tree, and a random forest — which would you choose and why?</h2>
+
+  <p>First, let's compare the 3 models. The basic idea of a Logistic Regression is f(x) = 1 / (1 + e^−(b + w₁X₁ + w₂X₂ + ⋯ + w_pX_p)) , which is a model that takes the weighted sum of the inputs and puts it into the sigmoid function.¹ If we use this for my model for loan-default prediction, we can put information such as the applicant's income, homeownership status, and marital status into the equation. The advantage of using this regression is that it is very simple. It is organized by weights w and bias b. Also, since the output is a value between 0 and 1, it is easy to adjust the decision threshold. The disadvantage is that the decision boundary is a straight line, so it is difficult to capture complex patterns. The evidence is on Slide 10 (the perceptron learns linear boundaries and is related to logistic regression). The connection that “logistic regression has the same limitation” is my own interpretation.</p>
+
+  <p>Now let’s compare it with the decision tree. A Decision Tree is a non-parametric model with a hierarchical, tree-like structure. It splits data into smaller groups from top to bottom using criteria like Gini and Entropy. The splitting process starts at the root node and continues recursively until it reaches a terminal node (leaf node), where the final prediction is made.² One benefit of using this model is that small trees are easy to interpret. Also, they are very fast at organizing new data and are robust to noise. However, there are also some limitations. They are prone to overfitting and since they split based on only one feature at a time, their decision boundaries are rectangular, which limits their expressive power.</p>
+
+  <p>Lastly, we will look at Random forest. A Random Forest is a specialized bagging method for Decision Trees.³ It creates an ensemble of multiple Decision Trees using bootstrap samples of the training data. At each internal node, it randomly selects a subset of features to determine the split criterion. This process increases the diversity of the trees.⁴ Finally, the model combines the predictions of multiple trees using majority voting.⁵ The advantages of using this model is that it has lower variance and reduces overfitting compared to a single tree. Also, for example from the textbook, If 25 classifiers each have an error rate of 0.35 and are independent, the majority voting error rate is approximately 0.06. (If they are all identical, the error rate remains 0.35). The disadvantages are that it is difficult to interpret (a black-box model) and has high computational costs.</p>
+
+  <p>Overall, I think that random forest is the best model. One reason is that it can find complex patterns. Unlike logistic regression which has a simple linear model, random forest combines with various decision trees which allows it to find complex patterns. Also, it has prediction stability. By combining the results of multiple trees through majority voting, it can provide more stable predictions than relying on a single tree. Therefore, I would choose the random forest.</p>
+
+  <h3>AI Answer</h3>
+
+  <p>For loan-default prediction, I would compare three models: logistic regression, a decision tree, and a random forest.</p>
+
+  <ul>
+    <li><strong>Logistic Regression:</strong> It is simple and easy to understand. It can show how different factors affect the probability of loan default. However, it may not capture complex relationships between variables.</li>
+    <li><strong>Decision Tree:</strong> It is easy to understand and can handle complex relationships. However, it can overfit the training data.</li>
+    <li><strong>Random Forest:</strong> It combines multiple decision trees, so it usually provides better prediction performance and reduces overfitting. However, it is more difficult to interpret.</li>
+  </ul>
+
+  <p>I would choose <strong>Random Forest</strong> because it can capture complex patterns in loan data and usually provides more accurate predictions than a single decision tree. It also reduces overfitting by combining multiple trees.</p>
+
+  <p>However, since loan decisions are important, I would also consider model interpretability. I would compare the models using precision, recall, F1-score, and ROC-AUC before making the final decision.</p>
+
+  <h3>Critique</h3>
+
+  <p>The AI answer got right in the part of comparing the 3 models and choosing random forest. Also, it pointed out that random forests are hard to interpret. One thing I see missing is that it only has a result without explanation. Also it misses to explain how the random forest is made. An interviewer is likely to push back by asking “Why does combining multiple trees reduce overfitting?”. My own answer goes deeper as I defined the models using lecture slides and the textbook, including footnotes, and also specifically explained the limitations of each model. Some AI mentions that I should have covered are including information about evaluation metrics such as precision, recall, F1, and ROC-AUC. My answers do not include these details. It also connected the importance of interpretability to the conclusion, pointing out that loan prediction is an important decision. Adding some of this to my conclusion would make my writing better.</p>
+
+  <hr>
+
+  <ol>
+    <li>Week 6-1 lecture slides, slide 3.</li>
+    <li>Week 2-2 lecture slides, slides 13 and 64; Tan et al., Introduction to Data Mining, p.169 (Section 4.3.7, Item 2).</li>
+    <li>Tan, Steinbach, and Kumar, <em>Introduction to Data Mining</em>, p. 290 (Section 5.6.6, “Random Forests”).</li>
+    <li>Week 4-1 lecture slides, Slide 27.</li>
+    <li>Week 4-1 lecture slides, Slide 28.</li>
+  </ol>
+</section>
+
     </section>
 
     <section id="q3">
