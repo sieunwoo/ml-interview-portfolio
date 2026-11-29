@@ -370,7 +370,53 @@
 
     <section id="q5">
       <h2>Question 5: Principal Component Analysis (PCA)</h2>
-      <p>My answer will be added here.</p>
+      
+<h2>5. Walk me through using PCA before training a classifier: what preprocessing it needs, how you choose the number of components, and when it can hurt.</h2>
+
+<p>Before using PCA, we should first standardize the data. We are doing this because features with larger values can have bigger influence on PCA.¹ For example, when comparing income and age, income usually has larger numbers, so it can have more influence on PCA. In order to prevent this, I should subtract the mean and divide each feature by its standard deviation, and this makes the scales of the features to more similar.² Also, PCA is more used for continuous features, so categorical features should be handled separately.³ Lastly, to prevent data leakage, we should use standardization and PCA using only the training data. Then we should use the same process to the test data.⁴</p>
+
+<p>To choose the number of components, we can look at the explained variance ratio. For example, we can choose the smallest number of components that explains at least 80% of the total variance. Also we can look for the point where the line in a scree plot starts to bend.⁵ For example, we can suppose two components have eigenvalues of 3.6 and 0.4. The first component explains 90% of the total variance. Therefore, we can choose only the first component if our target is 80%.⁶ But we should also check the actual performance of the classifier as high variance doesn’t always mean good results.⁷</p>
+
+<p>PCA does not mean to always have good outputs. First, if the features are not related to each other enough, reducing the number of features may cause important information to be lost.⁸ Second, PCA focuses on directions with large variance and thinks its important. Therefore, if important information for classification is in a direction with small variance, PCA may remove it. Third, PCA combines features in a linear way, so it may not work well when the data has complex nonlinear relationships.⁹</p>
+
+<p>Overall, when using PCA, we should choose the right number of components, and check if PCA actually improved classification performance.</p>
+
+<h3>AI-generated answer (tool: chatGPT)</h3>
+
+<p>Before training a classifier, I would use PCA to reduce the number of features while keeping as much important information as possible.</p>
+
+<p>First, I would preprocess the data by handling missing values and standardizing the features because PCA is sensitive to differences in feature scales.</p>
+
+<p>Next, I would apply PCA and choose the number of components based on the <strong>explained variance ratio</strong>. I would keep enough components to explain around 90–95% of the total variance.</p>
+
+<p>After that, I would use the reduced data to train the classifier.</p>
+
+<p>However, PCA can sometimes hurt performance because it may remove important information for classification. It also makes the features harder to interpret.</p>
+
+<p>Therefore, I would compare the classifier's performance with and without PCA using the same evaluation method to see if PCA actually helps.</p>
+
+<h3>Critique</h3>
+
+<p>Looking through the answer above, we can see that the AI did well in pointing out that when we use PCA, it can reduce the number of features while still preserving as much important information as possible. It also explained how to choose the number of components using the explained variance ratio and explained that classification performance should be compared before and after applying PCA. However,it also had some lackings as it mentioned it needed to handle with the missing values, but it did not explain how to handle them specifically. It also lacked in explaining enough about why the range of 90–95% of the total variance was used. I think the interviewer would push back on questions like “Why did you choose 90–95% as the target for explained variance?” as AI did point out the target of 90-95%, but did not clearly explain why it chose that specific range. The part where my answer was deeper than the AI was where I explained with real numbers like 3.6, 0.4,  90% What I learned from the AI was that it is important to compare classification performance before and after applying PCA.</p>
+
+<p>¹ Week 11-1 lecture slides, slides 28 and 39; Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.64.</p>
+
+<p>² Week 1-2 lecture slides, slide 47; Tan, Steinbach &amp; Kumar, Introduction to Data Mining, pp.64 and 685-687.</p>
+
+<p>³ Tan et al., Introduction to Data Mining, p.52.</p>
+
+<p>⁴ Tan et al., Introduction to Data Mining, pp.186-187; Week 3-1 lecture slides, slides 16-18; Week 7-1 lecture slides, slide 10.</p>
+
+<p>⁵ Week 11-1 lecture slides, slides 31 and 33; Tan et al., Introduction to Data Mining, p.688 (Example B.2).</p>
+
+<p>⁶ Week 11-1 lecture slides, slides 19, 23, and 25; Tan et al., Introduction to Data Mining, p.687.</p>
+
+<p>⁷ Tan et al., Introduction to Data Mining, p.700.</p>
+
+<p>⁸ Week 11-1 lecture slides, slide 39.</p>
+
+<p>⁹ Week 11-1 lecture slides, slide 39; Tan et al., Introduction to Data Mining, pp.699-700.</p>
+
     </section>
 
     <section id="appendix">
