@@ -214,7 +214,78 @@
 
     <section id="q3">
       <h2>Question 3: Choosing the Number of Clusters</h2>
-      <p>My answer will be added here.</p>
+      
+<section id="q3">
+  <h2>3. How do you choose the number of clusters k, and how would you argue your clustering is good when there are no ground-truth labels?</h2>
+
+  <p>In K-means, the K should be decided by ourselves before running. The K isn’t fixed just to one as the data can seem as 2, 4, or even 6.¹ One way to choose k is to see the elbow/knee point in the SSE graph. SSE is the sum of the squared distances between data points and their cluster centers.² If k increases, SSE always decreases. Therefore, we should not just choose the k with the smallest SSE. But, we should look for the point where the decrease in SSE becomes much smaller.³ For example, we can see in the textbook that in a dataset with 10 natural clusters, the SSE graph shows a clear elbow at k = 10. However, the textbook notes that this method does not always work well, for example when clusters overlap or are nested.⁴ Another way is to use the Silhouette Score. For each point, calculate <em>a</em> (the average distance to other points in the same cluster) and <em>b</em> (the minimum average distance to points in another cluster). Then calculate the silhouette score using s = (b - a) / max(a, b). The score ranges from −1 to 1, and the closer it is to 1, the better.⁵ We can choose the k with the highest silhouette mean by trying different ks.⁶</p>
+
+  <p>How could I argue that my clustering is good when there are no ground-truth labels? In classification, we can calculate the accuracy be comparing the model’s prediction and actual answers as the correct labels are available. However, clustering does not have correct labels which makes it hard to calculate accuracy.⁷ In this situation, we can use Internal Measure. The internal measure checks on 2 things, Cohesion and Separation. Cohesions checks how close data’s are in the clustering, and Separation checks how each cluster is far away from each other.⁸</p>
+
+  <p>For example, we can look at this table. Suppose we have four points on a line, 1, 2, 4, and 5.⁹ (SSB is between-cluster sum of squares,showing how clusters are apart from each other.)</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th></th>
+        <th>SSE (Cohesion)</th>
+        <th>SSB (Separation)</th>
+        <th>Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>k=1</td>
+        <td>10</td>
+        <td>0</td>
+        <td>10</td>
+      </tr>
+      <tr>
+        <td>k=2 ({1,2}, {4,5})</td>
+        <td>1</td>
+        <td>9</td>
+        <td>10</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>As we can see, when k changes from 1 to 2, SSE decreases from 10 to 1, while SSB increases from 0 to 9. This means that the data points with each cluster becomes closer, and the two clusters become more separated. Therefore, k = 2 gives the structure of this example well.</p>
+
+  <p>In K-means, we can find the suitable candidates for k using elbow point in SSE graph or silhouette score, and check whether the clustering results are good using internal measures like Cohesion and Separation. However, clustering can still be made in random data, so we should consider multiple evaluation measures.¹⁰</p>
+
+  <h3>AI Answer</h3>
+
+  <p>To choose the number of clusters (k), I would use the <strong>Elbow Method</strong> and <strong>Silhouette Score</strong>.</p>
+
+  <ul>
+    <li><strong>Elbow Method:</strong> It measures the within-cluster sum of squared errors (SSE). I would choose the k value where the decrease in SSE starts to slow down. This point looks like an elbow.</li>
+    <li><strong>Silhouette Score:</strong> It measures how similar a data point is to its own cluster compared to other clusters. A higher score means better-separated clusters.</li>
+  </ul>
+
+  <p>When there are no ground-truth labels, I cannot compare the clusters with correct answers. Instead, I would evaluate the clustering using internal measures such as SSE and Silhouette Score.</p>
+
+  <p>I would also check whether the clusters are meaningful, well-separated, and stable. If the clusters show useful patterns and make sense in the real world, I would consider the clustering good.</p>
+
+  <h3>Critique</h3>
+
+  <p>Comparing the AI’s answer and my answer, we can see that the AI got right in mentioning the Elbow Method and Silhouette Score in order to get the right k. They also got right in the part where they say we should check whether the clusters show meaningful patterns in the real world. There were also parts that needed improvement. They mentioned internal measures, but did not explain about cohesion and separation in detail and what each evaluates. They also could add an explanation about why we should not choose the k with the smallest SSE and why we should look for the Elbow Point. I think the interviewer could additionally ask “How exactly is the Silhouette Score calculated?” as they didn’t clearly point about the Silhouette Score. My answer got deeper in the part I defined cohesion and separation, giving actual numbers with graphs with SSE and SSB. But I also saw parts where I could learn from the AI’s answer and refer to it. I could have covered whether the clusters show meaningful patterns in the real world.</p>
+
+  <hr>
+
+  <ol>
+    <li>Week 13-1 lecture slides, slides 11 and 13.</li>
+    <li>Week 13-1 lecture slides, slide 17.</li>
+    <li>Week 13-1 lecture slides, slide 22.</li>
+    <li>Tan, Steinbach &amp; Kumar, Introduction to Data Mining, p.546 (Example 8.13); Han et al., Data Mining, p.486.</li>
+    <li>Tan et al., Introduction to Data Mining, pp.541-542; Week 13-2 lecture slides, slide 23.</li>
+    <li>Tan et al., Introduction to Data Mining, pp.546-547; Week 13-2 lecture slides, slides 25-26.</li>
+    <li>Week 13-2 lecture slides, slides 17-18; Tan et al., Introduction to Data Mining, p.533.</li>
+    <li>Tan et al., Introduction to Data Mining, p.535; Week 13-2 lecture slides, slides 18 and 20.</li>
+    <li>Week 13-2 lecture slides, slide 21.</li>
+    <li>Tan et al., Introduction to Data Mining, p.547; Week 13-2 lecture slides, slides 27-29.</li>
+  </ol>
+</section>
+
     </section>
 
     <section id="q4">
